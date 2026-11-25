@@ -128,6 +128,7 @@ alias clampshell="zsh /Users/roooge/scripts/clampshell.sh"
 alias s="zsh /Users/roooge/scripts/search.sh"
 alias lpm="zsh /Users/roooge/scripts/lowpowermode.sh"
 alias upload-komga="/Users/roooge/scripts/upload-book.sh "
+alias upload-kindle="/Users/roooge/scripts/upload-kindle.sh"
 
 export DEV=$HOME/Developer
 
