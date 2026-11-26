@@ -306,6 +306,8 @@ vim.keymap.set('n', '<leader>u', '<cmd>Undotree<cr>', {
 -- bg transparent
 vim.api.nvim_set_hl(0, 'Normal', { bg = 'none' })
 vim.api.nvim_set_hl(0, 'NormalFloat', { bg = 'none' })
+vim.api.nvim_set_hl(0, 'BlinkCmpMenu', { link = 'NormalFloat' })
+vim.api.nvim_set_hl(0, 'BlinkCmpMenuBorder', { link = 'NormalFloat' })
 vim.api.nvim_set_hl(0, "SignColumn", { bg = "none" })
 
 ------------------------- LSP SETUP -----------------------
