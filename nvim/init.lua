@@ -85,6 +85,7 @@ vim.pack.add {
 -------------------- PLUGIN CONFIG -----------------------
 
 require('mini.ai').setup()
+require('gitsigns').setup()
 
 require("lualine").setup({
   options = {
@@ -246,6 +247,40 @@ end, { noremap = true, silent = true })
 
 -- telescope -- 
 local builtin = require('telescope.builtin')
+local gitsigns = require('gitsigns')
+
+-- Git navigation and diffs (Space g).
+vim.keymap.set('n', '<leader>gs', builtin.git_status, { desc = 'Git status' })
+vim.keymap.set('n', '<leader>gb', builtin.git_branches, { desc = 'Git branches (Enter to switch)' })
+vim.keymap.set('n', '<leader>gc', builtin.git_commits, { desc = 'Git commit history' })
+vim.keymap.set('n', '<leader>gC', builtin.git_bcommits, { desc = 'Git current file history' })
+vim.keymap.set('n', '<leader>gd', gitsigns.diffthis, { desc = 'Git current file diff against index' })
+vim.keymap.set('n', '<leader>gh', gitsigns.preview_hunk, { desc = 'Git preview hunk' })
+vim.keymap.set('n', '<leader>gl', gitsigns.blame_line, { desc = 'Git blame line' })
+
+local function git_diff(args)
+  local root = vim.fs.root(0, '.git') or vim.fn.getcwd()
+  vim.cmd('tabnew')
+  vim.fn.jobstart(vim.list_extend({ 'git', '--no-pager', 'diff', '--color=always' }, args), {
+    term = true,
+    cwd = root,
+  })
+end
+
+vim.keymap.set('n', '<leader>gw', function()
+  git_diff({})
+end, { desc = 'Git repository unstaged diff' })
+vim.keymap.set('n', '<leader>gS', function()
+  git_diff({ '--cached' })
+end, { desc = 'Git repository staged diff' })
+vim.keymap.set('n', '<leader>gD', function()
+  vim.ui.input({ prompt = 'Diff current branch against base: ', default = 'main' }, function(base)
+    if base and base:match('%S') then
+      git_diff({ '--end-of-options', base .. '...HEAD', '--' })
+    end
+  end)
+end, { desc = 'Git branch diff from merge base to HEAD' })
+
 vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = 'Find files' })
 vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = 'Live grep' })
 vim.keymap.set('n', '<leader><leader>', builtin.buffers, { desc = 'Buffers' })
