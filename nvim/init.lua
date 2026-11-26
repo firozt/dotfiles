@@ -22,6 +22,7 @@ vim.o.confirm = true
 vim.opt.tabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
+vim.o.winborder = 'rounded'
 
 -- errors inline
 vim.diagnostic.config {
@@ -29,6 +30,7 @@ vim.diagnostic.config {
 	severity_sort = true,
 	virtual_text = true,
 	jump = { float = true },
+	float = { border = 'rounded' },
 }
 
 -- remove default syntax highlight, only use treestierr
@@ -121,7 +123,11 @@ require('nvim-ts-autotag').setup()
 
 require('blink.cmp').setup({
 	fuzzy = { implementation = 'lua' },
-	signature = { enabled = true },
+	signature = { enabled = true, window = { border = 'rounded' } },
+	completion = {
+		menu = { border = 'rounded' },
+		documentation = { window = { border = 'rounded' } },
+	},
 	keymap = { preset = 'super-tab' },
 })
 
@@ -177,6 +183,10 @@ end, { desc = "Oil bottom split" })
 
 -- oil
 vim.keymap.set('n', '<leader>o', '<cmd>Oil<cr>')
+
+vim.keymap.set('n', '<leader>O', function()
+  require('oil').open(vim.fn.getcwd())
+end, { desc = 'Oil file browser (working directory)' })
 
 -- alternate buffer
 vim.keymap.set('n', '<leader>a', '<C-^>')
