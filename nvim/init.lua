@@ -1,4 +1,4 @@
-------------------- OPTIONS -------------------
+------------------ OPTIONS -------------------
 vim.g.mapleader = ' '
 vim.g.maplocalleader = ' '
 vim.g.have_nerd_font = true
@@ -250,7 +250,6 @@ local builtin = require('telescope.builtin')
 local gitsigns = require('gitsigns')
 
 -- Git navigation and diffs (Space g).
-vim.keymap.set('n', '<leader>gs', builtin.git_status, { desc = 'Git status' })
 vim.keymap.set('n', '<leader>gb', builtin.git_branches, { desc = 'Git branches (Enter to switch)' })
 vim.keymap.set('n', '<leader>gc', builtin.git_commits, { desc = 'Git commit history' })
 vim.keymap.set('n', '<leader>gC', builtin.git_bcommits, { desc = 'Git current file history' })
@@ -258,14 +257,35 @@ vim.keymap.set('n', '<leader>gd', gitsigns.diffthis, { desc = 'Git current file 
 vim.keymap.set('n', '<leader>gh', gitsigns.preview_hunk, { desc = 'Git preview hunk' })
 vim.keymap.set('n', '<leader>gl', gitsigns.blame_line, { desc = 'Git blame line' })
 
-local function git_diff(args)
-  local root = vim.fs.root(0, '.git') or vim.fn.getcwd()
+local function git_diff(args, root)
+  root = root or vim.fs.root(0, '.git') or vim.fn.getcwd()
   vim.cmd('tabnew')
   vim.fn.jobstart(vim.list_extend({ 'git', '--no-pager', 'diff', '--color=always' }, args), {
     term = true,
     cwd = root,
   })
 end
+
+vim.keymap.set('n', '<leader>gs', function()
+  builtin.git_status({
+    attach_mappings = function(prompt_bufnr)
+      local actions = require('telescope.actions')
+      local state = require('telescope.actions.state')
+      actions.select_default:replace(function()
+        local entry = state.get_selected_entry()
+        if not entry then return end
+        local root = state.get_current_picker(prompt_bufnr).cwd
+        actions.close(prompt_bufnr)
+        if entry.status == '??' then
+          git_diff({ '--no-index', '--', '/dev/null', entry.value }, root)
+        else
+          git_diff({ 'HEAD', '--', entry.value }, root)
+        end
+      end)
+      return true
+    end,
+  })
+end, { desc = 'Git status (Enter opens diff in new tab)' })
 
 vim.keymap.set('n', '<leader>gw', function()
   git_diff({})
