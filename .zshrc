@@ -39,7 +39,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # DISABLE_AUTO_TITLE="true"
 
 # Uncomment the following line to enable command auto-correction.
-ENABLE_CORRECTION="true"
+# ENABLE_CORRECTION="true"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
 # You can also set it to another string to have that shown instead of the default red dots.
@@ -91,29 +91,19 @@ source $ZSH/oh-my-zsh.sh
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
 
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
-#
 
 
-
-[ -f "/Users/roooge/.ghcup/env" ] && source "/Users/roooge/.ghcup/env" # ghcup-env
+[ -f "/Users/miz/.ghcup/env" ] && source "/Users/roooge/.ghcup/env" # ghcup-env
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
-__conda_setup="$('/Users/roooge/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
+__conda_setup="$('/Users/miz/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
 if [ $? -eq 0 ]; then
     eval "$__conda_setup"
 else
-    if [ -f "/Users/roooge/anaconda3/etc/profile.d/conda.sh" ]; then
-        . "/Users/roooge/anaconda3/etc/profile.d/conda.sh"
+    if [ -f "/Users/miz/anaconda3/etc/profile.d/conda.sh" ]; then
+        . "/Users/miz/anaconda3/etc/profile.d/conda.sh"
     else
-        export PATH="/Users/roooge/anaconda3/bin:$PATH"
+        export PATH="/Users/miz/anaconda3/bin:$PATH"
     fi
 fi
 unset __conda_setup
@@ -124,32 +114,33 @@ unset __conda_setup
 
 # SCRIPTS
 
-alias clampshell="zsh /Users/roooge/scripts/clampshell.sh"
-alias s="zsh /Users/roooge/scripts/search.sh"
-alias lpm="zsh /Users/roooge/scripts/lowpowermode.sh"
-alias upload-komga="/Users/roooge/scripts/upload-book.sh "
-alias upload-kindle="/Users/roooge/scripts/upload-kindle.sh"
+alias clampshell="zsh /Users/miz/scripts/clampshell.sh"
+alias s="zsh /Users/miz/scripts/search.sh"
+alias lpm="zsh /Users/miz/scripts/lowpowermode.sh"
+alias upload-komga="/Users/miz/scripts/upload-book.sh "
+alias upload-kindle="/Users/miz/scripts/upload-kindle.sh"
 
 export DEV=$HOME/Developer
 
 alias dev="cd $DEV"
+alias config="cd ~/.config"
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 export FZF_DEFAULT_OPTS="--extended"
 
-export PATH="/Users/roooge/anaconda3/bin:$PATH"
+export PATH="/Users/miz/anaconda3/bin:$PATH"
 
-export PATH="/Users/roooge/protoc-25.1-osx-aarch_64/bin:$PATH"
+export PATH="/Users/miz/protoc-25.1-osx-aarch_64/bin:$PATH"
 export PYTHONPATH=$PYTHONPATH:~/TensorFlow/models
 
 # Uni stuff
-export COOL_HOME="/Users/roooge/Desktop/school/third-year/compilers/ECS652U-cw-distro/ECS652U-cw-200829225"
+export COOL_HOME="/Users/miz/Desktop/school/third-year/compilers/ECS652U-cw-distro/ECS652U-cw-200829225"
 export PATH="$PATH:$COOL_HOME/bin/.orig/.darwin"
-export UNI="/Users/roooge/Desktop/school/third-year"
+export UNI="/Users/miz/Desktop/school/third-year"
 
 export PATH="$COOL_HOME/bin:$PATH"
 
-export PATH="$PATH:/Users/roooge/go/bin"
+export PATH="$PATH:/Users/miz/go/bin"
 
 # fuzzy find directories
 
