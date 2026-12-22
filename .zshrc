@@ -112,7 +112,25 @@ unset __conda_setup
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 
-# SCRIPTS
+# my stuff here above is template
+# -----------------------------------------------------------------------
+
+
+
+
+
+# =================================
+# pre reqs
+# =================================
+
+# lsd (better ls command)
+if ! command -v lsd &>/dev/null; then
+    brew install lsd
+fi
+
+# =================================
+# scripts
+# =================================
 
 alias clampshell="zsh /Users/miz/scripts/clampshell.sh"
 alias s="zsh /Users/miz/scripts/search.sh"
@@ -120,10 +138,24 @@ alias lpm="zsh /Users/miz/scripts/lowpowermode.sh"
 alias upload-komga="/Users/miz/scripts/upload-book.sh "
 alias upload-kindle="/Users/miz/scripts/upload-kindle.sh"
 
+# =================================
+# usefull shortcuts
+# =================================
+
 export DEV=$HOME/Developer
+export CONF=$HOME/.config
 
 alias dev="cd $DEV"
-alias config="cd ~/.config"
+alias config="cd $CONF"
+
+# =================================
+# rebinds
+# =================================
+
+alias ls="lsd -la"
+alias lst="lsd --tree"
+
+
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 export FZF_DEFAULT_OPTS="--extended"
@@ -142,16 +174,9 @@ export PATH="$COOL_HOME/bin:$PATH"
 
 export PATH="$PATH:/Users/miz/go/bin"
 
-# fuzzy find directories
-
-fcd() {
-    local dir
-    dir="$(fd --type d . "$HOME/Developer" | fzf --ignore-case)"
-    [ -n "$dir" ] && cd "$dir"
-}
+# -----------------------------------------------------------------------
 
 POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=()
-
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion

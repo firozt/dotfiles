@@ -177,7 +177,7 @@ vim.keymap.set("n", "|", function()
 end, { desc = "Oil right split" })
 
 -- new h split
-vim.keymap.set("n", "_", function()
+vim.keymap.set("n", "%", function()
   vim.cmd("botright split") -- bottom
   require("oil").open()
 end, { desc = "Oil bottom split" })
